@@ -70,7 +70,7 @@ import {
     createSourceDirectory
 } from &apos;./common&apos;;
 import addBabel from &apos;./add-babel&apos;;
-import addJsdoc from &apos;./add-jsdoc&apos;;
+import addEsdoc from &apos;./add-esdoc&apos;;
 import addEslint from &apos;./add-eslint&apos;;
 import addJest from &apos;./add-jest&apos;;
 import addPostcss from &apos;./add-postcss&apos;;
@@ -142,7 +142,7 @@ const create = {
 const add = {
     a11y: addA11y,
     babel: addBabel,
-    docs: addJsdoc,
+    docs: addEsdoc,
     eslint: [
         ...addBabel,
         ...addEslint
