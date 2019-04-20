@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <base data-ice="baseUrl" href="../../">
+  <title data-ice="title">__tests__/ui.test.js | tomo-cli</title>
+  <link type="text/css" rel="stylesheet" href="css/style.css">
+  <link type="text/css" rel="stylesheet" href="css/prettify-tomorrow.css">
+  <script src="script/prettify/prettify.js"></script>
+  <script src="script/manual.js"></script>
+<meta name="description" content="A friendly command line tool designed to help create sustainable software using web technology"><meta property="twitter:card" content="summary"><meta property="twitter:title" content="tomo-cli"><meta property="twitter:description" content="A friendly command line tool designed to help create sustainable software using web technology"></head>
+<body class="layout-container" data-ice="rootContainer">
+
+<header>
+  <a href="./">Home</a>
+  
+  <a href="identifiers.html">Reference</a>
+  <a href="source.html">Source</a>
+  <a href="test.html" data-ice="testLink">Test</a>
+  <div class="search-box">
+  <span>
+    <img src="./image/search.png">
+    <span class="search-input-edge"></span><input class="search-input"><span class="search-input-edge"></span>
+  </span>
+    <ul class="search-result"></ul>
+  </div>
+<a style="position:relative; top:3px;" href="https://github.com/jhwohlgemuth/tomo-cli"><img width="20px" src="./image/github.png"></a></header>
+
+<nav class="navigation" data-ice="nav"><div>
+  <ul>
+    
+  <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/ui.js~UI.html">UI</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/utils.js~BasicEditor.html">BasicEditor</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/utils.js~Scaffolder.html">Scaffolder</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-Task">Task</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-TaskList">TaskList</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-Warning">Warning</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-populateQueue">populateQueue</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-allDoNotExist">allDoNotExist</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-createJsonEditor">createJsonEditor</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-createModuleEditor">createModuleEditor</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-format">format</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getIntendedInput">getIntendedInput</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getVersions">getVersions</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-install">install</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-someDoExist">someDoExist</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-testAsyncFunction">testAsyncFunction</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-verifyRustInstallation">verifyRustInstallation</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-BabelConfigModuleEditor">BabelConfigModuleEditor</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-EslintConfigModuleEditor">EslintConfigModuleEditor</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-PackageJsonEditor">PackageJsonEditor</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-PostcssConfigEditor">PostcssConfigEditor</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-WebpackConfigEditor">WebpackConfigEditor</a></span></span></li>
+</ul>
+</div>
+</nav>
+
+<div class="content" data-ice="content"><h1 data-ice="title">__tests__/ui.test.js</h1>
+<pre class="source-code line-number raw-source-code"><code class="prettyprint linenums" data-ice="content">import Queue from &apos;p-queue&apos;;
+import React from &apos;react&apos;;
+import {render} from &apos;ink-testing-library&apos;;
+import Tomo, {Warning, Task, TaskList, populateQueue} from &apos;../src/ui&apos;;
+
+const ARROW_DOWN = &apos;\u001B[B&apos;;
+
+describe(&apos;populateQueue function&apos;, () =&gt; {
+    test(&apos;can run with defaults&apos;, () =&gt; {
+        populateQueue();
+    });
+    test(&apos;can run tasks with options and dispatch task results&apos;, async () =&gt; {
+        const condition = async () =&gt; true;
+        const task = jest.fn();
+        const options = {foo: &apos;bar&apos;};
+        const dispatch = jest.fn();
+        const tasks = [
+            {condition, task},
+            {condition, task},
+            {condition, task}
+        ];
+        const queue = new Queue({concurrency: tasks.length});
+        await populateQueue({queue, tasks, dispatch, options});
+        expect(task.mock.calls.length).toBe(tasks.length);
+        expect(dispatch.mock.calls.length).toBe(tasks.length);
+        const [passedOptions] = [...new Set(task.mock.calls.map(val =&gt; val[0]))];
+        expect(passedOptions).toBe(options);
+        expect(dispatch.mock.calls).toMatchSnapshot();
+    });
+    test(&apos;can only run tasks that pass condition&apos;, async () =&gt; {
+        const task = jest.fn();
+        const options = {foo: &apos;bar&apos;};
+        const dispatch = jest.fn();
+        const tasks = [
+            {condition: async () =&gt; true, task},
+            {condition: async () =&gt; false, task},
+            {condition: async () =&gt; true, task},
+            {condition: async () =&gt; false, task}
+        ];
+        const queue = new Queue({concurrency: tasks.length});
+        await populateQueue({queue, tasks, dispatch, options});
+        const [passedOptions] = [...new Set(task.mock.calls.map(val =&gt; val[0]))];
+        expect(passedOptions).toBe(options);
+        expect(task.mock.calls.length).toBe(2);
+        expect(dispatch.mock.calls).toMatchSnapshot();
+    });
+    test(&apos;can catch task errors&apos;, async () =&gt; {
+        const task = jest.fn();
+        const options = {foo: &apos;bar&apos;};
+        const dispatch = jest.fn();
+        const tasks = [
+            {condition: async () =&gt; true, task},
+            {condition: async () =&gt; {throw new Error();}, task},
+            {condition: async () =&gt; true, task},
+            {condition: async () =&gt; false, task}
+        ];
+        const queue = new Queue({concurrency: tasks.length});
+        await populateQueue({queue, tasks, dispatch, options});
+        expect(task.mock.calls.length).toBe(2);
+        expect(dispatch.mock.calls[1][0].type).toBe(&apos;error&apos;);
+    });
+});
+describe(&apos;Task component&apos;, () =&gt; {
+    test(&apos;can render&apos;, () =&gt; {
+        const text = &apos;test task text&apos;;
+        const component = render(&lt;Task text={text}&gt;&lt;/Task&gt;);
+        expect(component.lastFrame()).toMatchSnapshot();
+    });
+    test(&apos;can render (completed)&apos;, () =&gt; {
+        const text = &apos;test task text&apos;;
+        const {lastFrame} = render(&lt;Task text={text} isComplete={true}&gt;&lt;/Task&gt;);
+        expect(lastFrame()).toMatchSnapshot();
+    });
+    test(&apos;can render with defaults&apos;, () =&gt; {
+        const {lastFrame} = render(&lt;Task isComplete={true}&gt;&lt;/Task&gt;);
+        expect(lastFrame()).toMatchSnapshot();
+    });
+});
+describe(&apos;TaskList component&apos;, () =&gt; {
+    test(&apos;can render&apos;, () =&gt; {
+        const options = {skipInstall: true};
+        const {lastFrame} = render(&lt;TaskList command={&apos;add&apos;} terms={[&apos;eslint&apos;]} options={options}&gt;&lt;/TaskList&gt;);
+        expect(lastFrame()).toMatchSnapshot();
+    });
+});
+describe(&apos;Warning&apos;, () =&gt; {
+    test(&apos;can render&apos;, () =&gt; {
+        const callback = jest.fn();
+        const {lastFrame} = render(&lt;Warning callback={callback}&gt;Hello World&lt;/Warning&gt;);
+        expect(lastFrame()).toMatchSnapshot();
+    });
+});
+describe(&apos;tomo&apos;, () =&gt; {
+    test(&apos;add&apos;, () =&gt; {
+        const input = [&apos;add&apos;];
+        const {lastFrame, stdin} = render(&lt;Tomo input={input}/&gt;);
+        expect(lastFrame()).toMatchSnapshot();
+        stdin.write(ARROW_DOWN);
+        expect(lastFrame()).toMatchSnapshot();
+    });
+    test(&apos;add eslint&apos;, () =&gt; {
+        const input = [&apos;add&apos;, &apos;eslint&apos;];
+        const {lastFrame} = render(&lt;Tomo input={input}/&gt;);
+        expect(lastFrame()).toMatchSnapshot();
+    });
+    test(&apos;add eslint --use-react&apos;, () =&gt; {
+        const input = [&apos;add&apos;, &apos;eslint&apos;];
+        const flags = {useReact: true};
+        const {lastFrame} = render(&lt;Tomo input={input} flags={flags}/&gt;);
+        expect(lastFrame()).toMatchSnapshot();
+    });
+});
+</code></pre>
+
+</div>
+
+<footer class="footer">
+  Generated by <a href="https://esdoc.org">ESDoc<span data-ice="esdocVersion">(1.1.0)</span><img src="./image/esdoc-logo-mini-black.png"></a>
+</footer>
+
+<script src="script/search_index.js"></script>
+<script src="script/search.js"></script>
+<script src="script/pretty-print.js"></script>
+<script src="script/inherited-summary.js"></script>
+<script src="script/test-summary.js"></script>
+<script src="script/inner-link.js"></script>
+<script src="script/patch-for-local.js"></script>
+</body>
+</html>
