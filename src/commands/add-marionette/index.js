@@ -1,6 +1,6 @@
 import {join} from 'path';
 import {PackageJsonEditor, install} from '../../utils';
-import {someDoExist} from '../../utils/common';
+import {allDoExist} from '../../utils/common';
 import {Scaffolder} from '../../utils/Scaffolder';
 
 const MARIONETTE_DEPENDENCIES = [
@@ -34,6 +34,13 @@ export const tasks = [
                 .target(`${sourceDirectory}/plugins`)
                 .copy('mn.radio.logging.js')
                 .copy('mn.redux.state.js')
+                .commit();
+            await (new Scaffolder(join(__dirname, '..', 'common', 'templates')))
+                .overwrite(overwrite)
+                .target(`${assetsDirectory}`)
+                .copy(index, 'index.html')
+                .target(`${assetsDirectory}/css`)
+                .copy('style.css')
                 .target(`${assetsDirectory}/images`)
                 .copy('.gitkeep')
                 .target(`${assetsDirectory}/fonts`)
@@ -42,12 +49,6 @@ export const tasks = [
                 .copy('.gitkeep')
                 .target(`${assetsDirectory}/workers`)
                 .copy('.gitkeep')
-                .commit();
-            await (new Scaffolder(join(__dirname, '..', 'common', 'templates')))
-                .target(`${assetsDirectory}`)
-                .copy(index, 'index.html')
-                .target(`${assetsDirectory}/css`)
-                .copy('style.css')
                 .commit();
         },
         condition: ALWAYS
@@ -60,12 +61,12 @@ export const tasks = [
                 .extend({main})
                 .commit();
         },
-        condition: () => someDoExist('package.json')
+        condition: () => allDoExist('package.json')
     },
     {
         text: 'Install Marionette.js dependencies',
         task: ({skipInstall}) => install(MARIONETTE_DEPENDENCIES, {skipInstall}),
-        condition: ({isNotOffline}) => isNotOffline && someDoExist('package.json')
+        condition: ({isNotOffline}) => isNotOffline && allDoExist('package.json')
     }
 ];
 export default tasks;
