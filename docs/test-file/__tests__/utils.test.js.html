@@ -63,6 +63,7 @@
 <li data-ice="doc"><a data-ice="dirPath" class="nav-dir-path" href="identifiers.html#utils">utils</a><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/utils/BasicEditor.js~BasicEditor.html">BasicEditor</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-class">C</span><span data-ice="name"><span><a href="class/src/utils/Scaffolder.js~Scaffolder.html">Scaffolder</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-createJsonEditor">createJsonEditor</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-createFunctionModuleEditor">createFunctionModuleEditor</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-createModuleEditor">createModuleEditor</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-choose">choose</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-getIntendedInput">getIntendedInput</a></span></span></li>
@@ -70,8 +71,8 @@
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-install">install</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isUniqueTask">isUniqueTask</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-isValidTask">isValidTask</a></span></span></li>
+<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-populateQueue">populateQueue</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-uninstall">uninstall</a></span></span></li>
-<li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-verifyRustInstallation">verifyRustInstallation</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-function">F</span><span data-ice="name"><span><a href="function/index.html#static-function-withOptions">withOptions</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-BabelConfigModuleEditor">BabelConfigModuleEditor</a></span></span></li>
 <li data-ice="doc"><span data-ice="kind" class="kind-variable">V</span><span data-ice="name"><span><a href="variable/index.html#static-variable-BsConfigJsonEditor">BsConfigJsonEditor</a></span></span></li>
@@ -101,6 +102,7 @@ import {
     withOptions
 } from &apos;../src/utils&apos;;
 import MakefileEditor from &apos;../src/utils/MakefileEditor&apos;;
+import {createFunctionModuleEditor} from &apos;../src/utils/createModuleEditor&apos;;
 import {join} from &apos;path&apos;;
 import execa from &apos;execa&apos;;
 import commands from &apos;../src/commands&apos;;
@@ -248,6 +250,40 @@ describe(&apos;Makefile editor&apos;, () =&gt; {
             .appendScripts()
             .done();
         expect(read(makefile)).toMatchSnapshot();
+    });
+});
+describe(&apos;createFunctionModuleEditor&apos;, () =&gt; {
+    const content = {foo: `&apos;bar&apos;`};
+    test(&apos;can create function module (defaults)&apos;, async () =&gt; {
+        const Module = createFunctionModuleEditor(&apos;webpack.config.js&apos;, content);
+        expect(await (new Module()).create().read()).toMatchSnapshot();
+    });
+    test(&apos;can create function module with passed parameters&apos;, async () =&gt; {
+        const params = [&apos;foo&apos;, &apos;bar&apos;];
+        const Module = createFunctionModuleEditor(&apos;webpack.config.js&apos;, content, {params});
+        expect(await (new Module()).create().read()).toMatchSnapshot();
+    });
+    test(&apos;can create function module with passed []&apos;, async () =&gt; {
+        const params = [];
+        const Module = createFunctionModuleEditor(&apos;webpack.config.js&apos;, content, {params});
+        expect(await (new Module()).create().read()).toMatchSnapshot();
+    });
+    test(&apos;can create function ES module (defaults)&apos;, async () =&gt; {
+        const esm = true;
+        const Module = createFunctionModuleEditor(&apos;webpack.config.js&apos;, content, {esm});
+        expect(await (new Module()).create().read()).toMatchSnapshot();
+    });
+    test(&apos;can create function ES module with passed parameters&apos;, async () =&gt; {
+        const esm = true;
+        const params = [&apos;foo&apos;, &apos;bar&apos;];
+        const Module = createFunctionModuleEditor(&apos;webpack.config.js&apos;, content, {esm, params});
+        expect(await (new Module()).create().read()).toMatchSnapshot();
+    });
+    test(&apos;can create function ES module with passed []&apos;, async () =&gt; {
+        const esm = true;
+        const params = [];
+        const Module = createFunctionModuleEditor(&apos;webpack.config.js&apos;, content, {esm, params});
+        expect(await (new Module()).create().read()).toMatchSnapshot();
     });
 });
 describe(&apos;choose via options&apos;, () =&gt; {
