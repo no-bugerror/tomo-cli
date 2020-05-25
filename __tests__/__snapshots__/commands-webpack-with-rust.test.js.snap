@@ -1,0 +1,182 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Webpack with Rust Add support (+React) 1`] = `
+"/* eslint-env node */
+const {resolve} = require('path');
+const DashboardPlugin = require('webpack-dashboard/plugin');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const SriPlugin = require('webpack-subresource-integrity');
+const TerserPlugin = require('terser-webpack-plugin');
+const WasmPackPlugin = require('@wasm-tool/wasm-pack-plugin');
+
+module.exports = (env, argv) => ({
+    mode: argv.mode === 'production' ? 'production' : 'development',
+    entry: [
+        ...(argv.mode === 'production' ? [] : ['react-hot-loader/patch']),
+        './source/main.jsx'
+    ],
+    devtool: (argv.mode === 'production') ? void 0 : 'eval-source-map',
+    output: {
+        path: resolve('./dist'),
+        filename: 'bundle.min.js',
+        crossOriginLoading: 'anonymous'
+    },
+    context: __dirname,
+    devServer: {
+        port: 4669,
+        host: '0.0.0.0',
+        contentBase: './output',
+        compress: true,
+        watchContentBase: true
+    },
+    module: {
+        rules: [
+            {
+                test: /.jsx?$/,
+                exclude: /node_modules/,
+                loader: 'babel-loader',
+                options: {
+                    presets: [
+                        '@babel/env'
+                    ]
+                }
+            },
+            {
+                test: /.css$/,
+                resourceQuery: /thirdparty/,
+                use: [
+                    'style-loader',
+                    'css-loader'
+                ]
+            },
+            {
+                test: /.css$/,
+                exclude: /node_modules/,
+                use: [
+                    'style-loader',
+                    {
+                        loader: 'css-loader',
+                        options: {
+                            importLoaders: 1
+                        }
+                    },
+                    'postcss-loader'
+                ]
+            },
+            {
+                test: /\\\\\\\\.(woff(2)?|ttf|eot|svg)(\\\\\\\\?v=\\\\\\\\d+\\\\\\\\.\\\\\\\\d+\\\\\\\\.\\\\\\\\d+)?$/,
+                use: [
+                    'file-loader'
+                ]
+            }
+        ]
+    },
+    optimization: {
+        minimize: argv.mode === 'production',
+        minimizer: [new TerserPlugin()]
+    },
+    plugins: [
+        new DashboardPlugin(),
+        new HtmlWebpackPlugin({title: \`tomo webapp [\${argv.mode}]\`, template: 'assets/index.html'}),
+        new SriPlugin({hashFuncNames: ['sha256'], enabled: argv.mode === 'production'}),
+        new WasmPackPlugin({crateDirectory: resolve(__dirname, 'rust-to-wasm'),watchDirectories: [resolve(__dirname, 'rust-to-wasm', 'src'),resolve(__dirname, 'rust-to-wasm', 'tests')],forceMode: argv.mode === 'production' ? 'production' : 'development'})
+    ],
+    resolve: {
+        mainFields: ['module', 'main'],
+        modules: [resolve(__dirname, './source'), 'node_modules'],
+        extensions: ['.js', '.jsx'],
+        alias: {
+            'react-dom': '@hot-loader/react-dom'
+        }
+    }
+});"
+`;
+
+exports[`Webpack with Rust Add support 1`] = `
+"/* eslint-env node */
+const {resolve} = require('path');
+const DashboardPlugin = require('webpack-dashboard/plugin');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const SriPlugin = require('webpack-subresource-integrity');
+const TerserPlugin = require('terser-webpack-plugin');
+const WasmPackPlugin = require('@wasm-tool/wasm-pack-plugin');
+
+module.exports = (env, argv) => ({
+    mode: argv.mode === 'production' ? 'production' : 'development',
+    entry: {
+        app: './source/main.js'
+    },
+    devtool: (argv.mode === 'production') ? void 0 : 'eval-source-map',
+    output: {
+        path: resolve('./dist'),
+        filename: 'bundle.min.js',
+        crossOriginLoading: 'anonymous'
+    },
+    context: __dirname,
+    devServer: {
+        port: 4669,
+        host: '0.0.0.0',
+        contentBase: './output',
+        compress: true,
+        watchContentBase: true
+    },
+    module: {
+        rules: [
+            {
+                test: /.jsx?$/,
+                exclude: /node_modules/,
+                loader: 'babel-loader',
+                options: {
+                    presets: [
+                        '@babel/env'
+                    ]
+                }
+            },
+            {
+                test: /.css$/,
+                resourceQuery: /thirdparty/,
+                use: [
+                    'style-loader',
+                    'css-loader'
+                ]
+            },
+            {
+                test: /.css$/,
+                exclude: /node_modules/,
+                use: [
+                    'style-loader',
+                    {
+                        loader: 'css-loader',
+                        options: {
+                            importLoaders: 1
+                        }
+                    },
+                    'postcss-loader'
+                ]
+            },
+            {
+                test: /\\\\\\\\.(woff(2)?|ttf|eot|svg)(\\\\\\\\?v=\\\\\\\\d+\\\\\\\\.\\\\\\\\d+\\\\\\\\.\\\\\\\\d+)?$/,
+                use: [
+                    'file-loader'
+                ]
+            }
+        ]
+    },
+    optimization: {
+        minimize: argv.mode === 'production',
+        minimizer: [new TerserPlugin()]
+    },
+    plugins: [
+        new DashboardPlugin(),
+        new HtmlWebpackPlugin({title: \`tomo webapp [\${argv.mode}]\`, template: 'assets/index.html'}),
+        new SriPlugin({hashFuncNames: ['sha256'], enabled: argv.mode === 'production'}),
+        new WasmPackPlugin({crateDirectory: resolve(__dirname, 'rust-to-wasm'),watchDirectories: [resolve(__dirname, 'rust-to-wasm', 'src'),resolve(__dirname, 'rust-to-wasm', 'tests')],forceMode: argv.mode === 'production' ? 'production' : 'development'})
+    ],
+    resolve: {
+        mainFields: ['module', 'main'],
+        modules: [resolve(__dirname, './source'), 'node_modules'],
+        extensions: ['.js'],
+        alias: {}
+    }
+});"
+`;
